@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield Lab &amp; Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-logo">
+        <div class="shield-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CyberShield</span>
+          <span class="brand-sub" data-i18n="sidebar_sub">Lab &amp; Auditor</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1V9.5z"/>
+          </svg>
+          <span data-i18n="nav_overview">Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4M7 8l3 2.5L7 13M12 13h4"/>
+          </svg>
+          <span data-i18n="nav_lab">Interactive Cyber Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="auditor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <circle cx="12" cy="11" r="2.5"/>
+          </svg>
+          <span data-i18n="nav_auditor">Security Auditor</span>
+        </button>
+
+        <button class="nav-item" data-view="toolkit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          <span data-i18n="nav_toolkit">Live Cyber Toolkit</span>
+        </button>
+
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5"/>
+          </svg>
+          <span data-i18n="nav_reports">Reports</span>
+        </button>
+
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.08a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.08a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="system_connected">System Connected</span>
+        </div>
+        <div class="version-tag">v2.4.1 | Offline SOC Engine</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-container">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-identity">
+          <h1 id="headerPlatformTitle">CyberShield Lab &amp; Auditor</h1>
+          <p id="headerDeptSubtitle">CyberShield Open-Source Project | Interactive Security Lab &amp; System Auditor</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language Switch">
+            <button id="btnLangAr" class="lang-btn" data-lang="ar">AR</button>
+            <button id="btnLangEn" class="lang-btn active" data-lang="en">EN</button>
+          </div>
+
+          <div class="student-badge" id="headerStudentBadge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span id="headerStudentText">Mohammed • Open Source Edition</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable View Content -->
+      <main class="content-area">
+
+        <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+        <section id="view-overview" class="view-section active">
+          <div class="hero-card">
+            <div class="hero-content">
+              <span class="hero-tag" data-i18n="hero_tag">Departmental Academic Initiative</span>
+              <h2 data-i18n="hero_title">Interactive Network Security Lab &amp; Live System Auditor</h2>
+              <p data-i18n="hero_desc">
+                An all-in-one portable offline cybersecurity education and auditing platform built for university labs. Demonstrate live network attacks and active defenses visually, and perform real CIS-aligned security audits on Windows lab workstations.
+              </p>
+              <div class="hero-buttons">
+                <button class="btn btn-cyan" onclick="switchView('lab')" data-i18n="btn_launch_lab">Launch Interactive Lab</button>
+                <button class="btn btn-outline" onclick="switchView('auditor'); runSystemAudit();" data-i18n="btn_run_audit">Run Full System Audit</button>
+                <button class="btn btn-outline" onclick="switchView('toolkit'); loadLiveNetworkSnapshot();" data-i18n="btn_open_toolkit">Open Live Toolkit</button>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="mini-stat">
+                <span class="mini-stat-val cyan">4</span>
+                <span class="mini-stat-lbl" data-i18n="stat_labs">Live Attack &amp; Defense Labs</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val emerald">9+</span>
+                <span class="mini-stat-lbl" data-i18n="stat_cis">Real CIS Security Checks</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val amber" id="overviewLastScore">--</span>
+                <span class="mini-stat-lbl" data-i18n="stat_score">Latest Host Score</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val">100%</span>
+                <span class="mini-stat-lbl" data-i18n="stat_offline">Offline Portable Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="glass-card feature-card">
+              <div class="card-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h3 data-i18n="ov_ddos_title">DDoS / SYN Flood &amp; Rate Limiting</h3>
+              <p data-i18n="ov_ddos_desc">Visualize real-time packet floods, server SLA degradation, and instant SYN Cookie + Rate Limiter mitigation on an animated topology.</p>
+              <button class="link-btn" onclick="openSpecificLab('ddos')" data-i18n="open_module">Open Module &rarr;</button>
+            </div>
+
+            <div class="glass-card feature-card">
+              <div class="card-icon crimson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <h3 data-i18n="ov_sqli_title">SQL Injection Sandbox (Real SQLite)</h3>
+              <p data-i18n="ov_sqli_desc">Execute real SQLi payloads against an isolated in-memory SQLite DB, inspect raw SQL queries, and toggle WAF + Parameterized Defense.</p>
+              <button class="link-btn" onclick="openSpecificLab('sqli')" data-i18n="open_module">Open Module &rarr;</button>
+            </div>
+
+            <div class="glass-card feature-card">
+              <div class="card-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <h3 data-i18n="ov_mitm_title">ARP Spoofing / MITM &amp; HTTPS/DAI</h3>
+              <p data-i18n="ov_mitm_desc">Demonstrate plaintext credential interception via ARP cache poisoning and see TLS 1.3 encryption + Dynamic ARP Inspection defend it.</p>
+              <button class="link-btn" onclick="openSpecificLab('mitm')" data-i18n="open_module">Open Module &rarr;</button>
+            </div>
+
+            <div class="glass-card feature-card">
+              <div class="card-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="ov_audit_title">Real Windows Security Auditor</h3>
+              <p data-i18n="ov_audit_desc">Inspect live Firewall, Defender, Open Ports, UAC, SMBv1, RDP, and Password Policies with CIS Benchmarks and PDF reports.</p>
+              <button class="link-btn" onclick="switchView('auditor')" data-i18n="open_module">Open Module &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: INTERACTIVE CYBER LAB ==================== -->
+        <section id="view-lab" class="view-section">
+          <div class="section-top">
+            <div>
+              <h2 data-i18n="lab_heading">Interactive Attack &amp; Defense Lab</h2>
+              <p class="muted" data-i18n="lab_subheading">Select a lab scenario, launch an attack simulation, and toggle Active Defense to observe real-time mitigation.</p>
+            </div>
+          </div>
+
+          <div class="lab-tabs" role="tablist">
+            <button class="lab-tab" data-lab="sqli" data-i18n="tab_sqli">SQL Injection</button>
+            <button class="lab-tab active" data-lab="ddos" data-i18n="tab_ddos">DDoS / SYN Flood</button>
+            <button class="lab-tab" data-lab="mitm" data-i18n="tab_mitm">MITM / ARP Spoofing</button>
+            <button class="lab-tab" data-lab="portscan" data-i18n="tab_portscan">Port Scan &amp; IDS</button>
+          </div>
+
+          <div class="lab-layout">
+            <!-- Left Primary Visual Stage -->
+            <div class="lab-main-col">
+              <!-- Live Animated Network Topology Card -->
+              <div class="glass-card topology-card">
+                <div class="card-header">
+                  <h3 id="topologyTitle" data-i18n="topology_title">Live Network Topology &amp; Traffic Flow</h3>
+                  <span class="live-badge" id="topologyStatusBadge">● STANDBY</span>
+                </div>
+                <div class="canvas-wrapper">
+                  <canvas id="topologyCanvas" width="840" height="320"></canvas>
+                </div>
+              </div>
+
+              <!-- Secondary Lab Panel: Switches between Real-Time Traffic Monitor (DDoS/PortScan/MITM) OR Real SQLite Sandbox (SQLi) -->
+              <div id="panelTrafficChart" class="glass-card chart-card">
+                <div class="card-header">
+                  <h3 id="chartTitle" data-i18n="chart_title">Real-Time Traffic Monitor (DDoS Mitigation)</h3>
+                  <div class="chart-legend">
+                    <span class="legend-item"><i class="dot red"></i><span data-i18n="leg_incoming">Incoming Traffic</span></span>
+                    <span class="legend-item"><i class="dot cyan"></i><span data-i18n="leg_blocked">Blocked Packets</span></span>
+                    <span class="legend-item"><i class="dot green"></i><span data-i18n="leg_allowed">Allowed Traffic</span></span>
+                  </div>
+                </div>
+                <div class="canvas-wrapper chart-canvas-wrap">
+                  <canvas id="trafficChartCanvas" width="840" height="190"></canvas>
+                </div>
+              </div>
+
+              <!-- SQL Injection Interactive Sandbox Panel (visible when SQLi lab is active) -->
+              <div id="panelSqliSandbox" class="glass-card sqli-card hidden">
+                <div class="card-header">
+                  <h3 data-i18n="sqli_sandbox_title">Live SQLite Academic Portal Login Sandbox</h3>
+                  <span class="chip cyan">Real SQLite Engine</span>
+                </div>
+
+                <div class="sqli-grid">
+                  <div class="sqli-form-col">
+                    <label class="field-label" data-i18n="sqli_user_lbl">Username Input</label>
+                    <input type="text" id="sqliUsername" class="input-field" value="' OR '1'='1' --" placeholder="Username or SQLi payload" />
+
+                    <label class="field-label" data-i18n="sqli_pass_lbl">Password Input</label>
+                    <input type="text" id="sqliPassword" class="input-field" value="anything" placeholder="Password" />
+
+                    <div class="preset-row">
+                      <span class="muted small" data-i18n="sqli_presets">Quick Payloads:</span>
+                      <button class="chip-btn" onclick="setSqliPreset(`' OR '1'='1' --`, 'x')">Auth Bypass</button>
+                      <button class="chip-btn" onclick="setSqliPreset(`admin' --`, 'x')">Admin Takeover</button>
+                      <button class="chip-btn" onclick="setSqliPreset(`' UNION SELECT id, username, full_name, role, password FROM users --`, 'x')">UNION Dump</button>
+                      <button class="chip-btn" onclick="setSqliPreset('mohammed', 'LabUser#301')">Valid Login</button>
+                    </div>
+                  </div>
+
+                  <div class="sqli-query-col">
+                    <label class="field-label" data-i18n="sqli_query_lbl">Executed Server SQL Query</label>
+                    <pre id="sqliExecutedSql" class="code-box">SELECT id, username, full_name, role, password FROM users WHERE username = '' OR '1'='1' --' AND password = 'anything'</pre>
+                    <div id="sqliResultBanner" class="result-banner neutral" data-i18n="sqli_ready_msg">
+                      Click "Execute SQL Query / Launch Attack" to test against the live SQLite database.
+                    </div>
+                  </div>
+                </div>
+
+                <div id="sqliTableWrap" class="table-scroll hidden">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Role</th>
+                        <th>Exposed Password / Data</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sqliResultBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- MITM Packet Sniffer Output (visible when MITM lab is active) -->
+              <div id="panelMitmSniffer" class="glass-card sniffer-card hidden">
+                <div class="card-header">
+                  <h3 data-i18n="mitm_sniffer_title">Intercepted Network Payload Inspector</h3>
+                  <span id="mitmProtocolChip" class="chip crimson">HTTP (Unencrypted)</span>
+                </div>
+                <div class="mitm-inputs">
+                  <input type="text" id="mitmUser" class="input-field" value="user@example.local" />
+                  <input type="text" id="mitmPass" class="input-field" value="DemoPass@2026" />
+                </div>
+                <pre id="mitmCapturedBox" class="code-box">Waiting for traffic transmission... Click "Launch Attack Simulation" to send student portal credentials.</pre>
+              </div>
+
+              <!-- Port Scan Results Table (visible when PortScan lab is active) -->
+              <div id="panelPortScan" class="glass-card portscan-card hidden">
+                <div class="card-header">
+                  <h3 data-i18n="portscan_title">Target Lab Server (10.10.20.15) — Port Probe Matrix</h3>
+                  <span id="idsBanChip" class="chip emerald">IDS Active Monitoring</span>
+                </div>
+                <div id="portGrid" class="port-matrix"></div>
+              </div>
+            </div>
+
+            <!-- Right Control Column -->
+            <div class="lab-side-col">
+              <!-- Simulation Control -->
+              <div class="glass-card control-card">
+                <h3 data-i18n="sim_control_title">Simulation Control</h3>
+                <button id="btnLaunchAttack" class="btn btn-crimson btn-full">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span id="btnLaunchAttackText" data-i18n="btn_launch_attack">Launch Attack Simulation</span>
+                </button>
+                <p class="target-meta" id="labTargetMeta">Target: Academic Portal • Method: SYN Flood</p>
+              </div>
+
+              <!-- Active Defense Toggle -->
+              <div class="glass-card defense-card">
+                <h3 data-i18n="defense_sys_title">Active Defense Systems</h3>
+                <div class="toggle-row">
+                  <label class="switch">
+                    <input type="checkbox" id="defenseToggle" checked />
+                    <span class="slider"></span>
+                  </label>
+                  <div class="toggle-info">
+                    <strong id="defenseStatusTitle">Defense Mode: ON</strong>
+                    <span id="defenseStatusSub" class="muted small">(Rate Limiting + SYN Cookies)</span>
+                  </div>
+                </div>
+                <div class="defense-pills" id="defensePills">
+                  <span class="pill-box">SYN Cookies: <b class="emerald">Enabled</b></span>
+                  <span class="pill-box">Rate Limit: <b>5,000 req/s</b></span>
+                </div>
+              </div>
+
+              <!-- Academic Explanation Box -->
+              <div class="glass-card concept-card">
+                <h3 data-i18n="concept_title">Educational Concept</h3>
+                <p id="labConceptText" class="concept-text"></p>
+              </div>
+
+              <!-- Live Security Event Log -->
+              <div class="glass-card log-card">
+                <div class="card-header">
+                  <h3 data-i18n="log_title">Live Security Event Log</h3>
+                  <span class="streaming-tag">● STREAMING</span>
+                </div>
+                <div id="labEventLog" class="terminal-log"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SECURITY AUDITOR ==================== -->
+        <section id="view-auditor" class="view-section">
+          <div class="section-top auditor-top">
+            <div>
+              <h2 data-i18n="auditor_heading">Windows System &amp; Network Security Auditor</h2>
+              <p class="muted" data-i18n="auditor_subheading">Real-time read-only security posture inspection mapped to CIS Benchmarks.</p>
+            </div>
+            <div class="auditor-actions">
+              <button class="btn btn-outline" onclick="downloadHardeningScript()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+                <span data-i18n="btn_download_ps1">Hardening Script (.ps1)</span>
+              </button>
+              <button class="btn btn-outline" onclick="exportPrintableReport()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+                <span data-i18n="btn_export_pdf">Export PDF Report</span>
+              </button>
+              <button id="btnRunAudit" class="btn btn-cyan" onclick="runSystemAudit()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span id="btnRunAuditText" data-i18n="btn_run_audit">Run Full System Audit</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top KPI Row matching approved mockup -->
+          <div class="auditor-kpi-layout">
+            <!-- Big Radial Score Gauge Card -->
+            <div class="glass-card score-card">
+              <div class="gauge-container">
+                <svg class="score-gauge" viewBox="0 0 180 180">
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#06B6D4"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge-bg" cx="90" cy="90" r="74" />
+                  <circle id="scoreGaugeArc" class="gauge-progress" cx="90" cy="90" r="74" stroke-dasharray="465" stroke-dashoffset="465" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-num"><span id="auditScoreVal">--</span><small>/100</small></div>
+                  <span id="auditGradeBadge" class="grade-pill">Pending</span>
+                </div>
+              </div>
+              <div class="host-info-block">
+                <strong id="auditHostOs">Windows Lab Workstation</strong>
+                <span id="auditHostMeta" class="muted small">Click "Run Full System Audit" to scan this machine</span>
+              </div>
+            </div>
+
+            <!-- 4 Status Cards (2x2 Grid) -->
+            <div class="kpi-grid-2x2">
+              <div class="glass-card kpi-box" id="kpiFirewall">
+                <div class="kpi-icon emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v6M15 10v10M9 10v10"/></svg>
+                </div>
+                <div class="kpi-text">
+                  <span class="kpi-title" data-i18n="kpi_fw">Windows Firewall</span>
+                  <strong id="kpiFwVal" class="kpi-val emerald">--</strong>
+                  <span id="kpiFwSub" class="muted small">Domain / Private / Public</span>
+                </div>
+                <span id="kpiFwDot" class="status-dot"></span>
+              </div>
+
+              <div class="glass-card kpi-box" id="kpiDefender">
+                <div class="kpi-icon emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div class="kpi-text">
+                  <span class="kpi-title" data-i18n="kpi_av">Defender Antivirus</span>
+                  <strong id="kpiAvVal" class="kpi-val emerald">--</strong>
+                  <span id="kpiAvSub" class="muted small">Real-Time Protection</span>
+                </div>
+                <span id="kpiAvDot" class="status-dot"></span>
+              </div>
+
+              <div class="glass-card kpi-box" id="kpiPorts">
+                <div class="kpi-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="kpi-text">
+                  <span class="kpi-title" data-i18n="kpi_ports">Open Ports</span>
+                  <strong id="kpiPortsVal" class="kpi-val amber">--</strong>
+                  <span id="kpiPortsSub" class="muted small">Exposed network listeners</span>
+                </div>
+                <span id="kpiPortsDot" class="status-dot amber"></span>
+              </div>
+
+              <div class="glass-card kpi-box" id="kpiPwd">
+                <div class="kpi-icon crimson">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <div class="kpi-text">
+                  <span class="kpi-title" data-i18n="kpi_pwd">Password Policy</span>
+                  <strong id="kpiPwdVal" class="kpi-val crimson">--</strong>
+                  <span id="kpiPwdSub" class="muted small">Length &amp; Account Lockout</span>
+                </div>
+                <span id="kpiPwdDot" class="status-dot red"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CIS Benchmark Findings Table -->
+          <div class="glass-card findings-card">
+            <div class="card-header">
+              <div class="title-with-chip">
+                <h3 data-i18n="findings_title">CIS Benchmark Security Findings &amp; Remediation</h3>
+                <span id="findingsCountChip" class="chip">0 Checks Audited</span>
+              </div>
+              <span id="auditTimestamp" class="muted small"></span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="col_check">Check Name</th>
+                    <th data-i18n="col_category">Category</th>
+                    <th data-i18n="col_severity">Severity</th>
+                    <th data-i18n="col_status">Current Status</th>
+                    <th data-i18n="col_remediation">Remediation</th>
+                  </tr>
+                </thead>
+                <tbody id="auditFindingsBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell" data-i18n="audit_empty_row">
+                      Click "Run Full System Audit" to inspect this Windows workstation in real time.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3.5: LIVE CYBER TOOLKIT ==================== -->
+        <section id="view-toolkit" class="view-section">
+          <div class="section-top">
+            <div>
+              <h2 data-i18n="toolkit_heading">Live Network, TLS &amp; Cryptography Toolkit</h2>
+              <p class="muted" data-i18n="toolkit_subheading">Real-world operational utilities: Live ARP Spoofing detector, TCP process monitor, authorized LAN port scanner, SSL/TLS &amp; HTTP headers grader, and crypto forensics.</p>
+            </div>
+          </div>
+
+          <div class="lab-tabs" role="tablist">
+            <button class="toolkit-tab lab-tab active" data-tool="net" data-i18n="tool_tab_net">Live Connections &amp; ARP Guard</button>
+            <button class="toolkit-tab lab-tab" data-tool="scanner" data-i18n="tool_tab_scanner">Real LAN Port Scanner</button>
+            <button class="toolkit-tab lab-tab" data-tool="tls" data-i18n="tool_tab_tls">SSL/TLS &amp; Security Headers</button>
+            <button class="toolkit-tab lab-tab" data-tool="crypto" data-i18n="tool_tab_crypto">Crypto, Hashing &amp; JWT</button>
+          </div>
+
+          <!-- TOOL 1: Live Connections & ARP Spoofing Detector -->
+          <div id="tool-panel-net" class="tool-panel">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="title-with-chip">
+                  <h3 data-i18n="net_arp_title">Real-Time LAN ARP Table &amp; Spoofing Detector</h3>
+                  <span id="arpGuardBadge" class="chip cyan">Ready to Inspect</span>
+                </div>
+                <button class="btn btn-cyan btn-sm" id="btnRefreshNet" onclick="loadLiveNetworkSnapshot()" data-i18n="btn_refresh_net">Refresh Live Telemetry</button>
+              </div>
+              <div id="netInterfacesRow" class="iface-grid"></div>
+              <div id="arpAlertBox" class="result-banner safe hidden"></div>
+            </div>
+
+            <div class="toolkit-two-col">
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3 data-i18n="net_conn_title">Active TCP Connections &amp; Processes</h3>
+                  <span id="connCountChip" class="chip">0 Active</span>
+                </div>
+                <div class="table-scroll tall-scroll">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>Process (PID)</th>
+                        <th>Local</th>
+                        <th>Remote</th>
+                        <th>State</th>
+                      </tr>
+                    </thead>
+                    <tbody id="liveConnBody">
+                      <tr><td colspan="4" class="empty-cell">Click "Refresh Live Telemetry" to inspect live OS sockets.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3 data-i18n="net_arp_table_title">Live OS ARP Cache (arp -a)</h3>
+                  <span id="arpCountChip" class="chip">0 Entries</span>
+                </div>
+                <div class="table-scroll tall-scroll">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>IPv4 Address</th>
+                        <th>Physical MAC</th>
+                        <th>Type</th>
+                      </tr>
+                    </thead>
+                    <tbody id="liveArpBody">
+                      <tr><td colspan="3" class="empty-cell">Click "Refresh Live Telemetry" to inspect ARP table.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 2: Authorized Real Socket Port Scanner -->
+          <div id="tool-panel-scanner" class="tool-panel hidden">
+            <div class="glass-card">
+              <div class="card-header">
+                <div>
+                  <h3 data-i18n="scanner_title">Authorized Local / LAN TCP Socket Scanner &amp; Banner Grabber</h3>
+                  <p class="muted small" data-i18n="scanner_policy">Ethical Scope: Strictly limited to Loopback (127.0.0.1) and Private RFC1918 LAN targets.</p>
+                </div>
+              </div>
+              <div class="inline-form">
+                <input type="text" id="scanTargetIp" class="input-field" value="127.0.0.1" placeholder="127.0.0.1 or 192.168.1.1" />
+                <button id="btnStartRealScan" class="btn btn-cyan" onclick="runRealPortScan()" data-i18n="btn_run_scan">Scan Target Ports</button>
+              </div>
+              <div class="preset-row">
+                <span class="muted small">Quick Authorized Targets:</span>
+                <button class="chip-btn" onclick="setScanTarget('127.0.0.1')">This PC (127.0.0.1)</button>
+                <button class="chip-btn" id="btnScanLocalIp" onclick="setScanTarget(window._detectedLocalIp || '127.0.0.1')">Local LAN IP</button>
+                <button class="chip-btn" id="btnScanGateway" onclick="setScanTarget(window._detectedGateway || '192.168.1.1')">Default Gateway</button>
+              </div>
+              <div id="scanSummaryBanner" class="result-banner neutral hidden"></div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Port</th>
+                      <th>Service</th>
+                      <th>State</th>
+                      <th>Latency</th>
+                      <th>Grabbed Banner</th>
+                      <th>Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="realScanBody">
+                    <tr><td colspan="6" class="empty-cell">Enter a local or private LAN IP and click "Scan Target Ports".</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 3: Real SSL/TLS & HTTP Security Headers Inspector -->
+          <div id="tool-panel-tls" class="tool-panel hidden">
+            <div class="glass-card">
+              <div class="card-header">
+                <div>
+                  <h3 data-i18n="tls_title">Live SSL/TLS Certificate &amp; HTTP Security Headers Grader</h3>
+                  <p class="muted small" data-i18n="tls_sub">Inspect real TLS version, cipher suite, certificate expiration, and OWASP security headers on any domain.</p>
+                </div>
+              </div>
+              <div class="inline-form">
+                <input type="text" id="tlsDomainInput" class="input-field" value="github.com" placeholder="e.g. github.com, google.com, cloudflare.com" />
+                <button id="btnInspectTls" class="btn btn-cyan" onclick="runTlsInspection()" data-i18n="btn_inspect_tls">Inspect Domain</button>
+              </div>
+              <div class="preset-row">
+                <span class="muted small">Examples:</span>
+                <button class="chip-btn" onclick="setTlsDomain('github.com')">github.com</button>
+                <button class="chip-btn" onclick="setTlsDomain('cloudflare.com')">cloudflare.com</button>
+                <button class="chip-btn" onclick="setTlsDomain('google.com')">google.com</button>
+                <button class="chip-btn" onclick="setTlsDomain('wikipedia.org')">wikipedia.org</button>
+              </div>
+              <div id="tlsErrorBanner" class="result-banner danger hidden"></div>
+            </div>
+
+            <div id="tlsResultArea" class="toolkit-two-col hidden">
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>TLS Certificate &amp; Handshake Details</h3>
+                  <span id="tlsProtoChip" class="chip emerald">TLSv1.3</span>
+                </div>
+                <div id="tlsMetaGrid" class="kv-list"></div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3>OWASP HTTP Security Headers</h3>
+                  <span id="tlsGradeChip" class="chip cyan">Grade A</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>Header</th>
+                        <th>Status</th>
+                        <th>Value / Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tlsHeadersBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 4: Real Cryptography, Hashing & JWT Inspector -->
+          <div id="tool-panel-crypto" class="tool-panel hidden">
+            <div class="toolkit-two-col">
+              <!-- Hash & Integrity Verifier -->
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3 data-i18n="crypto_hash_title">Cryptographic Hash &amp; Integrity Verifier</h3>
+                  <span class="chip cyan">MD5 / SHA-256 / SHA-512</span>
+                </div>
+                <label class="field-label">Input Text / Evidence Payload</label>
+                <textarea id="hashInputText" class="input-field" rows="3">CyberShield Lab & Auditor 2026 - Integrity Verification Sample</textarea>
+                <label class="field-label">Expected Hash (Optional — Verify File/Data Integrity)</label>
+                <input type="text" id="hashExpectedInput" class="input-field" placeholder="Paste SHA-256 / MD5 hash to verify match..." />
+                <button class="btn btn-cyan btn-sm" style="margin-top:10px;" onclick="runCryptoHash()">Compute &amp; Verify Hashes</button>
+                <div id="hashIntegrityBanner" class="result-banner neutral hidden"></div>
+                <pre id="hashOutputBox" class="code-box" style="margin-top:10px;">Click "Compute &amp; Verify Hashes" to calculate cryptographic digests.</pre>
+              </div>
+
+              <!-- Password Entropy & Crack Time Analyzer -->
+              <div class="glass-card">
+                <div class="card-header">
+                  <h3 data-i18n="crypto_pwd_title">Password Entropy &amp; Brute-Force Analyzer</h3>
+                  <span id="pwdRatingChip" class="chip">Entropy Meter</span>
+                </div>
+                <label class="field-label">Test Password (Evaluated Locally Only)</label>
+                <input type="text" id="pwdTestInput" class="input-field" value="Cyber@Shield#2026!" />
+                <div class="preset-row">
+                  <button class="chip-btn" onclick="testPwdPreset('12345678')">Weak</button>
+                  <button class="chip-btn" onclick="testPwdPreset('Admin2026')">Predictable</button>
+                  <button class="chip-btn" onclick="testPwdPreset('C!b3r_N3t$ec#94xQ')">Strong</button>
+                </div>
+                <div id="pwdMetricsBox" class="kv-list" style="margin-top:12px;"></div>
+                <div id="pwdWeaknessList" class="small muted" style="margin-top:10px;"></div>
+              </div>
+            </div>
+
+            <!-- JWT Decoder & Security Auditor -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 data-i18n="crypto_jwt_title">JWT Token Decoder &amp; Vulnerability Inspector</h3>
+                <button class="chip-btn" onclick="loadSampleJwt()">Load Sample Vulnerable JWT</button>
+              </div>
+              <div class="inline-form">
+                <input type="text" id="jwtInput" class="input-field" placeholder="Paste JWT token (header.payload.signature)..." />
+                <button class="btn btn-cyan" onclick="runJwtDecode()">Decode &amp; Audit JWT</button>
+              </div>
+              <div id="jwtWarnBanner" class="result-banner neutral hidden"></div>
+              <div class="toolkit-two-col" style="margin-top:12px;">
+                <div>
+                  <label class="field-label">Decoded Header</label>
+                  <pre id="jwtHeaderOut" class="code-box">{}</pre>
+                </div>
+                <div>
+                  <label class="field-label">Decoded Payload Claims</label>
+                  <pre id="jwtPayloadOut" class="code-box">{}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: REPORTS ==================== -->
+        <section id="view-reports" class="view-section">
+          <div class="section-top">
+            <div>
+              <h2 data-i18n="reports_heading">Audit History &amp; Official Department Reports</h2>
+              <p class="muted" data-i18n="reports_subheading">Review past workstation security audits and export official printable PDF reports.</p>
+            </div>
+            <button class="btn btn-cyan" onclick="exportPrintableReport()" data-i18n="btn_print_latest">Print / Save Latest PDF Report</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <h3 data-i18n="history_title">Saved Workstation Audits</h3>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="col_audit_id">Audit ID</th>
+                    <th data-i18n="col_date">Timestamp</th>
+                    <th data-i18n="col_host">Workstation / IP</th>
+                    <th data-i18n="col_score">Score &amp; Grade</th>
+                    <th data-i18n="col_action">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsHistoryBody">
+                  <tr><td colspan="5" class="empty-cell" data-i18n="no_reports_yet">No audits recorded yet. Run a system audit first.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: SETTINGS ==================== -->
+        <section id="view-settings" class="view-section">
+          <div class="section-top">
+            <div>
+              <h2 data-i18n="settings_heading">Platform Branding &amp; Department Settings</h2>
+              <p class="muted" data-i18n="settings_subheading">Customize the college, department, and student initiative details shown across the UI and PDF reports.</p>
+            </div>
+          </div>
+
+          <div class="glass-card settings-card">
+            <form id="settingsForm" class="settings-grid">
+              <div>
+                <label class="field-label">College Name (English)</label>
+                <input type="text" id="cfgCollegeEn" class="input-field" />
+              </div>
+              <div>
+                <label class="field-label">اسم الكلية / الجامعة (عربي)</label>
+                <input type="text" id="cfgCollegeAr" class="input-field" dir="rtl" />
+              </div>
+              <div>
+                <label class="field-label">Department Name (English)</label>
+                <input type="text" id="cfgDeptEn" class="input-field" />
+              </div>
+              <div>
+                <label class="field-label">اسم القسم (عربي)</label>
+                <input type="text" id="cfgDeptAr" class="input-field" dir="rtl" />
+              </div>
+              <div>
+                <label class="field-label">Student Name (English)</label>
+                <input type="text" id="cfgStudentEn" class="input-field" />
+              </div>
+              <div>
+                <label class="field-label">اسم الطالب (عربي)</label>
+                <input type="text" id="cfgStudentAr" class="input-field" dir="rtl" />
+              </div>
+              <div>
+                <label class="field-label">Academic Stage (English)</label>
+                <input type="text" id="cfgStageEn" class="input-field" />
+              </div>
+              <div>
+                <label class="field-label">المرحلة الدراسية (عربي)</label>
+                <input type="text" id="cfgStageAr" class="input-field" dir="rtl" />
+              </div>
+
+              <div class="settings-actions">
+                <button type="submit" class="btn btn-cyan" data-i18n="btn_save_settings">Save Department Branding</button>
+                <span id="settingsSaveMsg" class="emerald small"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Footer Attribution -->
+        <footer class="app-footer">
+          <span id="footerAttribution">Built by Mohammed — CyberShield Open-Source Project</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Remediation Fix Command Modal -->
+  <div id="fixModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCisTag" class="chip cyan">CIS Benchmark</span>
+          <h3 id="modalTitle">Remediation Guidance</h3>
+        </div>
+        <button class="close-btn" onclick="closeFixModal()">&times;</button>
+      </div>
+      <p id="modalDesc" class="muted"></p>
+      <label class="field-label" data-i18n="modal_cmd_lbl">PowerShell Hardening Command (Run as Administrator)</label>
+      <pre id="modalFixCmd" class="code-box"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-cyan" onclick="copyFixCommand()" data-i18n="btn_copy_cmd">Copy Command</button>
+        <button class="btn btn-outline" onclick="closeFixModal()" data-i18n="btn_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Official Report Container (visible only when printing / exporting PDF) -->
+  <div id="printableReport" class="printable-report"></div>
+
+  <script src="i18n.js"></script>
+  <script src="lab_canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
