@@ -1,28 +1,38 @@
 @echo off
-title CyberShield Lab & Auditor
+setlocal
+chcp 65001 >nul
+title CyberShield Lab ^& Auditor
 cd /d "%~dp0"
 echo ====================================================================
-echo   CyberShield Lab ^& Auditor - Offline SOC Sandbox ^& System Auditor
+echo   CyberShield Lab ^& Auditor v3.1 - Offline SOC Lab ^& System Auditor
+echo   CyberShield Lab ^& Auditor - Open-Source Edition
 echo   Created by: Mohammed
 echo ====================================================================
 echo.
 
-where py >nul 2>nul
-if %errorlevel%==0 (
-    echo [INFO] Starting CyberShield server using Python Launcher (py)...
-    py server.py
-    goto :end
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY (
+    where python >nul 2>nul && set "PY=python"
+)
+if not defined PY (
+    echo [ERROR] Python 3 was not found on this machine.
+    echo         Install Python 3.10 or newer from https://www.python.org/downloads/
+    echo         and tick "Add python.exe to PATH" during setup.
+    pause
+    exit /b 1
 )
 
-where python >nul 2>nul
-if %errorlevel%==0 (
-    echo [INFO] Starting CyberShield server using python...
-    python server.py
-    goto :end
+%PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] CyberShield needs Python 3.10 or newer. Found:
+    %PY% --version
+    pause
+    exit /b 1
 )
 
-echo [ERROR] Python 3 was not found on this machine.
-echo Please install Python 3.10+ from https://www.python.org/downloads/
-pause
-
-:end
+echo [INFO] Starting CyberShield on http://127.0.0.1:8765  (press Ctrl+C to stop)
+echo.
+%PY% server.py %*
+if errorlevel 1 pause
+endlocal
